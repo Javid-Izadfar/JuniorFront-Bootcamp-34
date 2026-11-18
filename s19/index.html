@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Document</title>
+  </head>
+  <body class="bg-gray-900 text-white">
+    <div class="container mx-auto py-8 px-4 lg:py-24 lg:px-0">
+      <div class="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:grid-rows-3">
+        <div class="bg-slate-800 rounded-lg shadow-lg p-4 lg:order-0 flex justify-between">
+          <div class="flex flex-col justify-between">
+            <div class="font-medium">
+                <h2 class="text-2xl">Hello Jay</h2>
+                <p class="text-xs opacity-40">Today is mostly sunny</p>
+            </div>
+            <div class="font-medium">
+                <h2 class="text-2xl">29°C</h2>
+                <p class="text-xs opacity-40">Tehran, Iran</p>
+            </div>
+          </div>
+          <img src="assets/images/weather/sun_behind_small_cloud_color 1.svg" alt="mostly sunny" class="max-h-full self-center">
+        </div>
+
+        <!-- Calendar -->
+        <div class="bg-slate-800 rounded-lg shadow-lg p-4 lg:order-1">
+          <div class="font-medium mb-7">
+            <h2 class="text-2xl">Wednesday, 18 Nov</h2>
+            <p class="text-xs opacity-40">Today’s agenda</p>
+          </div>
+
+          <ul class="flex flex-col gap-1.5 max-h-56 overflow-auto">
+            <li class="border-l-2 border-purple-700 py-1 px-3">
+                <span class="block">Shop Daily</span>
+                <span class="block text-xs font-medium opacity-40">10:30, Head Office</span>
+            </li>
+            <li class="border-l-2 border-green-500 py-1 px-3">
+                <span class="block">CodingFront - S19</span>
+                <span class="block text-xs font-medium opacity-40">19:00, Google Meet</span>
+            </li>
+          </ul>
+
+        </div>
+
+        <!-- Email -->
+        <div class="bg-slate-800 rounded-lg shadow-lg p-4 lg:order-1">
+          <div class="font-medium mb-7">
+            <h2 class="text-2xl">Email Inbox</h2>
+            <p class="text-xs opacity-40">javid.izadfar@gmail.com</p>
+          </div>
+          <ul class="max-h-56 overflow-auto">
+            <li
+              class="flex items-center gap-3 pb-2 border-b border-b-slate-700"
+            >
+              <img
+                src="assets/images/logos/steam.svg"
+                class="block size-12 border border-black rounded-full"
+                alt="steam logo"
+              />
+              <div class="overflow-hidden">
+                <span class="block text-base leading-5 truncate">
+                  RoboCop: Rogue City from your Steam wishlist is now on sale!
+                </span>
+                <span class="block text-xs font-medium opacity-40">Steam</span>
+              </div>
+            </li>
+            <li
+              class="flex items-center gap-3 py-2 border-b border-b-slate-700"
+            >
+              <img
+                src="assets/images/logos/github.svg"
+                class="block size-12 border border-black rounded-full"
+                alt="github logo"
+              />
+              <div class="overflow-hidden">
+                <span class="block text-base leading-5 truncate">
+                  Destination: Poolside
+                </span>
+                <span class="block text-xs font-medium opacity-40">Github</span>
+              </div>
+            </li>
+            <li class="flex items-center gap-3 pt-2">
+              <img
+                src="assets/images/logos/h_and_m.svg"
+                class="block size-12 border border-black rounded-full"
+                alt="H&M logo"
+              />
+              <div class="overflow-hidden">
+                <span class="block text-base leading-5"
+                  >Destination: Poolside</span
+                >
+                <span class="block text-xs font-medium opacity-40">H & M</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- News -->
+        <div
+          class="bg-slate-800 rounded-lg shadow-lg p-4 hidden lg:flex flex-col order-0 col-span-2 row-span-2 gap-4"
+        >
+          <ul class="flex gap-2">
+            <li>
+              <input
+                id=news_gaming"
+                type="radio"
+                class="peer hidden"
+                name=news"
+                checked
+              />
+              <label
+                for=news_gaming"
+                class="block rounded-xl py-2 px-4 select-none cursor-pointer transition-colors duration-200 hover:bg-gray-950 peer-checked:bg-slate-950 peer-checked:shadow-xl hover:peer-checked:bg-slate-900"
+              >
+                <span>Gaming</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id=news_tech"
+                type="radio"
+                class="peer hidden"
+                name=news"
+              />
+              <label
+                for=news_tech"
+                class="block rounded-xl py-2 px-4 select-none cursor-pointer transition-colors duration-200 hover:bg-gray-950 peer-checked:bg-slate-950 peer-checked:shadow-xl hover:peer-checked:bg-slate-900"
+              >
+                <span>Technology</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id=news_crypto"
+                type="radio"
+                class="peer hidden"
+                name=news"
+              />
+              <label
+                for=news_crypto"
+                class="block rounded-xl py-2 px-4 select-none cursor-pointer transition-colors duration-200 hover:bg-gray-950 peer-checked:bg-slate-950 peer-checked:shadow-xl hover:peer-checked:bg-slate-900"
+              >
+                <span>Crypto</span>
+              </label>
+            </li>
+          </ul>
+          <div class="grow">
+            <div class="flex items-end px-3 py-4 h-full bg-cover bg-center rounded-xl shadow-lg bg-[url('https://placehold.net/9.png')]">
+                <p class="p-4 rounded-xl w-full bg-black/40 backdrop-blur-lg">Doom Eternal's long-awaited follow-up is a medieval prequel called Doom: The Dark Ages</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feelings -->
+        <div class="bg-slate-800 rounded-lg shadow-lg p-4 lg:order-2">
+          <div class="font-medium mb-7">
+            <h2 class="text-2xl">How are you feeling?</h2>
+            <p class="text-xs opacity-40">Track your mood</p>
+          </div>
+
+          <ul
+            class="grid gap-4 grid-cols-3 grid-rows-2 text-base leading-5 font-semibold text-center"
+          >
+            <li>
+              <input
+                id="emotion_excellent"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_excellent"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/smiling_face_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="smiling_face"
+                />
+                <span>Excellent</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id="emotion_sleepy"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_sleepy"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/sleepy_face_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="sleepy_face"
+                />
+                <span>Sleepy</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id="emotion_sick"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_sick"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/face_with_thermometer_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="face_with_thermometer"
+                />
+                <span>Sick</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id="emotion_hungry"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_hungry"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/drooling_face_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="drooling_face"
+                />
+                <span>Hungry</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id="emotion_hot"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_hot"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/hot_face_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="hot_face"
+                />
+                <span>Hot</span>
+              </label>
+            </li>
+            <li>
+              <input
+                id="emotion_meh"
+                type="radio"
+                class="peer hidden"
+                name="emotion"
+              />
+              <label
+                for="emotion_meh"
+                class="block shadow-lg rounded-xl p-2 select-none cursor-pointer transition-colors duration-200 bg-gray-900 hover:bg-gray-950 peer-checked:bg-slate-950 hover:peer-checked:bg-slate-900"
+              >
+                <img
+                  src="assets/images/emotions/face_with_diagonal_mouth_color 1.svg"
+                  class="block mx-auto mb-1.5 size-8"
+                  alt="face_with_diagonal_mouth"
+                />
+                <span>Meh</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quote -->
+        <div
+          class="bg-slate-800 rounded-lg shadow-lg p-4 lg:order-1 lg:flex lg:flex-col"
+        >
+          <div class="font-medium mb-7 lg:mb-0">
+            <h2 class="text-2xl">Quote of the Day</h2>
+            <p class="text-xs opacity-40">Make sure to remember</p>
+          </div>
+          <div class="grow flex items-center">
+            <blockquote>
+              <p
+                class="text-xl leading-8 before:content-['“'] after:content-['”']"
+              >
+                If you can't dazzle them with brilliance, baffle them with
+                bullshit.
+              </p>
+              <cite class="block not-italic text-right text-xs opacity-40">
+                W.C. Fields
+              </cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
