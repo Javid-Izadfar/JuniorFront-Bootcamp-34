@@ -223,3 +223,12 @@ const cssPeople = people
 console.log(cssPeople);
 
 //7 how much a person knowing both typescript and css makes?
+
+const typescriptAndCssSalary = people
+  .filter(
+    (person) =>
+      person.skills.includes("TypeScript") && person.skills.includes("CSS"),
+  )
+  .map((person) => person.salary);
+
+console.log(typescriptAndCssSalary);
