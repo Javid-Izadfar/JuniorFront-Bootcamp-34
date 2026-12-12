@@ -204,8 +204,9 @@ console.log(firstRichMale.firstName);
 
 //4 is there anyone younger than 19
 
-const YoungerThan19 = people.some((person) => person.age < 19);
-console.log(YoungerThan19);
+const YoungerThan19 = people.find((person) => person.age < 19);
+
+console.log(YoungerThan19 ? "Yes" : "No");
 
 //5 does everyone have atleast one skill?
 //6 List of people name who know how to use CSS
