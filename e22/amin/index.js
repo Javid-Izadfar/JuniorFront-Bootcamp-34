@@ -209,5 +209,10 @@ const YoungerThan19 = people.find((person) => person.age < 19);
 console.log(YoungerThan19 ? "Yes" : "No");
 
 //5 does everyone have atleast one skill?
+
+const everyoneHasSkill = people.every((person) => person.skills.length > 0);
+
+console.log(everyoneHasSkill ? "Yes" : "No");
+
 //6 List of people name who know how to use CSS
 //7 how much a person knowing both typescript and css makes?
