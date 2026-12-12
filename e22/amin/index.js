@@ -189,6 +189,12 @@ const marriedNames = people
 console.log(marriedNames);
 
 //2 List of people living in Tehran and younger than 30 years
+
+const youngTehranPeople = people
+  .filter((person) => person.city === "Tehran" && person.age < 30)
+  .map((person) => person.firstName);
+console.log(youngTehranPeople);
+
 //3 Whats the name of first male person who makes more than 40k
 //4 is there anyone younger than 19
 //5 does everyone have atleast one skill?
