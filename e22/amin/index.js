@@ -215,4 +215,11 @@ const everyoneHasSkill = people.every((person) => person.skills.length > 0);
 console.log(everyoneHasSkill ? "Yes" : "No");
 
 //6 List of people name who know how to use CSS
+
+const cssPeople = people
+  .filter((person) => person.skills.includes("CSS"))
+  .map((person) => person.firstName);
+
+console.log(cssPeople);
+
 //7 how much a person knowing both typescript and css makes?
