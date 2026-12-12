@@ -196,6 +196,12 @@ const youngTehranPeople = people
 console.log(youngTehranPeople);
 
 //3 Whats the name of first male person who makes more than 40k
+
+const firstRichMale = people.find(
+  (person) => person.isMale && person.salary > 40000,
+);
+console.log(firstRichMale.firstName);
+
 //4 is there anyone younger than 19
 //5 does everyone have atleast one skill?
 //6 List of people name who know how to use CSS
