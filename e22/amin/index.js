@@ -203,6 +203,10 @@ const firstRichMale = people.find(
 console.log(firstRichMale.firstName);
 
 //4 is there anyone younger than 19
+
+const YoungerThan19 = people.some((person) => person.age < 19);
+console.log(YoungerThan19);
+
 //5 does everyone have atleast one skill?
 //6 List of people name who know how to use CSS
 //7 how much a person knowing both typescript and css makes?
