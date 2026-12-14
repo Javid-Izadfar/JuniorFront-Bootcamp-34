@@ -179,3 +179,9 @@ const higherTen = products.every((product) => product.price > 10);
 console.log(higherTen);
 
 //10. Check whether every available product has at least one review.
+
+const allAvailableReviews = products
+  .filter((product) => product.isAvailable)
+  .every((product) => product.reviews > 0);
+
+console.log(allAvailableReviews);
