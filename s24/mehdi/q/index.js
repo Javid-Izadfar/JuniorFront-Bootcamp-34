@@ -239,7 +239,7 @@ const availableProductNames = products
 console.log(availableProductNames);
 
 //Select Products
-const selectProduts = product.map(p => ({
+const selectProduts = products.map(p => ({
     name: p.name,
     reviews: p.reviews
 }));
@@ -256,3 +256,50 @@ const newCategory = [
 ];
 console.log(newCategory);
 
+// 16. Calculate the total value of all available stock (price × stock).
+// 17. Calculate the total number of reviews across all products.
+// 18. Calculate the average product rating.
+// 19. Count the number of products in each category.
+// 20. Find the most expensive product.
+
+// total Products 
+const totalProducts = products.
+    filter(p => p.isAvailable)
+    .reduce((t, p) => {
+        return t * p.price * p.stock;
+    }, 0)
+console.log(totalProducts);
+
+// total Comments
+const totalComments = products.reduce
+    ((t, p) => {
+        return t + p.reviews;
+    }, 0);
+
+// Average Rate
+const averageRate = products.reduce((t, p) => {
+    return t + p.rating;
+}, 0) / products.length;
+
+console.log(averageRate.toFixed(3));
+
+
+// count category
+
+const countCategory = products.reduce((acc, p) => { 
+    if(acc[p.category]) {
+        acc[p.category]++;
+    } else {
+        acc[p.category] = 1;
+    }
+    return acc; 
+}, {});
+
+// Find Product
+
+    const findProduct = products.reduce((max, product) => {
+    if (product.price > max.price) {
+        return product;
+    }
+    return max;
+});
