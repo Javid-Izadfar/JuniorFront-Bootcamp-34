@@ -241,3 +241,18 @@ const mostExpensiveProduct = products.reduce((mostExpensive, product) => {
 }, products[0]);
 
 console.log(mostExpensiveProduct);
+
+//21. Calculate how many products are available and unavailable.
+//22. Find the total stock of Electronics products.
+
+const electronicsStock = products
+  .filter((product) => product.category === "Electronics")
+  .reduce((total, product) => {
+    return total + product.stock;
+  }, 0);
+
+console.log(electronicsStock);
+
+//23. Find the average price of Fashion products.
+//24. Create an object containing the total inventory value for each category.
+//25. Find the most reviewed product.
