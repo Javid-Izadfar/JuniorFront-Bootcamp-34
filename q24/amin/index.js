@@ -197,4 +197,10 @@ console.log(availableProductNames);
 
 //13. Create an array containing each product's name and total review count.
 //14. Find all products tagged as Sports.
+
+const sportsProducts = products.filter((product) =>
+  product.tags.includes("Sports"),
+);
+console.log(sportsProducts);
+
 //15. Create an array of unique product categories.
