@@ -235,3 +235,9 @@ console.log(averageRating);
 
 //19. Count the number of products in each category.
 //20. Find the most expensive product.
+
+const mostExpensiveProduct = products.reduce((mostExpensive, product) => {
+  return product.price > mostExpensive.price ? product : mostExpensive;
+}, products[0]);
+
+console.log(mostExpensiveProduct);
