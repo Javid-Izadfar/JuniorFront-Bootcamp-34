@@ -140,6 +140,10 @@ const totalProducts = products.length;
 console.log(totalProducts);
 
 //2. Create an array containing only product names.
+
+const productNames = products.map((product) => product.name);
+console.log(productNames);
+
 //3. Find all products that cost less than $200.
 //4. Find all Electronics products.
 //5. Create an array containing product names and their prices.
