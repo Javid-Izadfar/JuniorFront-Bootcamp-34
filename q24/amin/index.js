@@ -145,5 +145,9 @@ const productNames = products.map((product) => product.name);
 console.log(productNames);
 
 //3. Find all products that cost less than $200.
+
+const cheapProducts = products.filter((product) => product.price < 200);
+console.log(cheapProducts);
+
 //4. Find all Electronics products.
 //5. Create an array containing product names and their prices.
