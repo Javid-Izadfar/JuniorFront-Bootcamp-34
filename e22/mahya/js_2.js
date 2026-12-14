@@ -224,3 +224,22 @@ const income = people
   )
   .map((person) => person.salary);
 console.log(income);
+
+
+const suitableParnerforAli = people
+.filter(person => !person.isMale && !person.isMarried)
+.sort((person1, person2) => person2.age - person1.age)
+.find(person => person.age <= fistSingleMan.age);
+console.log(suitableParnerforAli);
+
+
+const sortedSalaries = people.sort((a, b) => a.salary - b.salary);
+console.log(sortedSalaries);
+
+people.forEach((person) => {
+  totalSalary += person.salary;
+});
+
+const averageSalary = totalSalary / people.length;
+
+console.log(averageSalary);
