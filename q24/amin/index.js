@@ -175,4 +175,7 @@ console.log(zeroStock);
 
 //9. Check whether all products are priced higher than $10.
 
+const higherTen = products.every((product) => product.price > 10);
+console.log(higherTen);
+
 //10. Check whether every available product has at least one review.
