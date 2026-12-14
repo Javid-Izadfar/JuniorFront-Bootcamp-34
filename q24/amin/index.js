@@ -204,3 +204,18 @@ const sportsProducts = products.filter((product) =>
 console.log(sportsProducts);
 
 //15. Create an array of unique product categories.
+
+//16. Calculate the total value of all available stock (price × stock).
+
+const totalAvailableValue = products
+  .filter((product) => product.isAvailable)
+  .reduce((total, product) => {
+    return total + product.price * product.stock;
+  }, 0);
+
+console.log(totalAvailableValue);
+
+//17. Calculate the total number of reviews across all products.
+//18. Calculate the average product rating.
+//19. Count the number of products in each category.
+//20. Find the most expensive product.
