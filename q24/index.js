@@ -217,3 +217,41 @@ console.log(sportsProducts);
 const uniqueProduct = [];
 
 console.log(uniqueProduct);
+
+// Part 4
+
+// 16. Calculate the total value of all available stock (price × stock).
+const totalStock = products.reduce((acc, product) => {
+  if (product.isAvailable) {
+    return acc + product.price * product.stock;
+  }
+
+  return acc;
+}, 0);
+console.log(totalStock);
+
+// 17. Calculate the total number of reviews across all products.
+const totalReviews = products.reduce((acc, product) => {
+  return acc + product.reviews;
+}, 0);
+console.log(totalReviews);
+
+// 18. Calculate the average product rating.
+const totalRate = products.reduce((acc, product) => {
+  return acc + product.rating;
+}, 0);
+const averageRating = totalRate / products.length;
+console.log(averageRating);
+
+// 19. Count the number of products in each category.
+const numberCategory = products.reduce((acc, product) => {
+  if (acc) {
+  }
+});
+console.log(numberCategory);
+
+// 20. Find the most expensive product.
+const mostExpensive = products.sort(
+  (price1, price2) => price2.price - price1.price,
+)[0];
+console.log(mostExpensive);
