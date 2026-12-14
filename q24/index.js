@@ -255,3 +255,31 @@ const mostExpensive = products.sort(
   (price1, price2) => price2.price - price1.price,
 )[0];
 console.log(mostExpensive);
+
+// Part 5
+
+// 21. Calculate how many products are available and unavailable.
+const availableProducts = products.filter((product) => product.isAvailable);
+console.log(availableProducts.length);
+const unavailableProducts = products.filter((product) => !product.isAvailable);
+console.log(unavailableProducts.length);
+
+// 22. Find the total stock of Electronics products.
+const electronicsProduct = products
+  .filter((product) => product.category === "Electronics")
+  .reduce((acc, product) => acc + product.stock, 0);
+console.log(electronicsProduct);
+
+// 23. Find the average price of Fashion products.
+const fashionPro = products.filter((product) => product.category === "Fashion");
+const totalFashionP = fashionPro.reduce((acc, product) => {
+  return acc + product.price;
+}, 0);
+const averageFashion = totalFashionP / fashionPro.length;
+console.log(averageFashion);
+
+// 24. Create an object containing the total inventory value for each category.
+
+// 25. Find the most reviewed product.
+const mostReviewed = [];
+console.log(mostReviewed);
