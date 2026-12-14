@@ -170,4 +170,48 @@ const productDetails = products.map(product => ({
 
 console.log(productDetails);
 
-//
+
+
+// Part 2 – Find & Check
+
+// Find the first product with a rating higher than 4.8.
+
+// Find the first unavailable product.
+
+// Check whether there is any product with zero stock.
+
+// Check whether all products are priced higher than $10.
+
+// Check whether every available product has at least one review.
+
+
+// Part 2
+
+// Find Rate
+const ratedProduct = products.find(product => product.rating > 4.8);
+
+console.log(ratedProduct);
+
+// Unaval
+const UnavalProduct = products.find(product => !product.isAvailable);
+
+console.log(UnavalProduct);
+
+// HasZ
+const hasZeroStock = products.some(product => product.stock === 0);
+
+console.log(hasZeroStock); 
+
+
+
+// AboveProducts
+const aboveProducts = products.every(product => product.price > 10);
+
+console.log(aboveProducts); 
+
+// AllProductsComments
+const allProductsComments = products
+    .filter(product => product.isAvailable)
+    .every(product => product.reviews >= 1);
+
+console.log(allProductsComments); 
