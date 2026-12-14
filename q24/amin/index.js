@@ -170,6 +170,9 @@ console.log(firstUnavailable);
 
 //8. Check whether there is any product with zero stock.
 
+const zeroStock = products.some((product) => product.stock === 0);
+console.log(zeroStock);
+
 //9. Check whether all products are priced higher than $10.
 
 //10. Check whether every available product has at least one review.
