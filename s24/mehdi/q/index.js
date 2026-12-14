@@ -215,3 +215,44 @@ const allProductsComments = products
     .every(product => product.reviews >= 1);
 
 console.log(allProductsComments); 
+
+
+// 11. Create a new array with a 15% discount applied to every product.
+// 12. Create a list of names of products that are currently available.
+// 13. Create an array containing each product's name and total review count.
+// 14. Find all products tagged as Sports.
+// 15. Create an array of unique product categories.
+
+// discountProducts
+const discountProducts = products.map(product => ({
+    ...product,
+    price: product.price * 0.85 
+}));
+
+console.log(discountProducts);
+
+// Create Products 
+const availableProductNames = products
+    .fillter(product => product.isAvailable)
+.map(product=>product.name);
+
+console.log(availableProductNames);
+
+//Select Products
+const selectProduts = product.map(p => ({
+    name: p.name,
+    reviews: p.reviews
+}));
+console.log(selectProduts);
+
+
+// Find Sports
+const  productsSports=products.filter(p=>p.tags.includes('Sports'));
+console.log(productsSports);
+
+// Create Array Set
+const newCategory = [
+    ...new Set(products.map(p => p.category))
+];
+console.log(newCategory);
+
