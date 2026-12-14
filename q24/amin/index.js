@@ -150,4 +150,10 @@ const cheapProducts = products.filter((product) => product.price < 200);
 console.log(cheapProducts);
 
 //4. Find all Electronics products.
+
+const electronicsProducts = products.filter(
+  (product) => product.category === "Electronics",
+);
+console.log(electronicsProducts);
+
 //5. Create an array containing product names and their prices.
