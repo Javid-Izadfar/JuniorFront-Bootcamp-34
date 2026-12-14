@@ -165,6 +165,9 @@ console.log(topRatedProduct);
 
 //7. Find the first unavailable product.
 
+const firstUnavailable = products.find((product) => !product.isAvailable);
+console.log(firstUnavailable);
+
 //8. Check whether there is any product with zero stock.
 
 //9. Check whether all products are priced higher than $10.
