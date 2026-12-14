@@ -157,3 +157,16 @@ const electronicsProducts = products.filter(
 console.log(electronicsProducts);
 
 //5. Create an array containing product names and their prices.
+
+//6. Find the first product with a rating higher than 4.8.
+
+const topRatedProduct = products.find((product) => product.rating > 4.8);
+console.log(topRatedProduct);
+
+//7. Find the first unavailable product.
+
+//8. Check whether there is any product with zero stock.
+
+//9. Check whether all products are priced higher than $10.
+
+//10. Check whether every available product has at least one review.
