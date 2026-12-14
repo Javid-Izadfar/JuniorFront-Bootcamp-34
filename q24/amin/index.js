@@ -185,3 +185,16 @@ const allAvailableReviews = products
   .every((product) => product.reviews > 0);
 
 console.log(allAvailableReviews);
+
+//11. Create a new array with a 15% discount applied to every product.
+//12. Create a list of names of products that are currently available.
+
+const availableProductNames = products
+  .filter((product) => product.isAvailable)
+  .map((product) => product.name);
+
+console.log(availableProductNames);
+
+//13. Create an array containing each product's name and total review count.
+//14. Find all products tagged as Sports.
+//15. Create an array of unique product categories.
