@@ -269,3 +269,8 @@ console.log(averageFashionPrice);
 
 //24. Create an object containing the total inventory value for each category.
 //25. Find the most reviewed product.
+
+const mostReviewedProduct = products.reduce(
+  (max, product) => (product.reviews > max.reviews ? product : max),
+  products[0],
+);
