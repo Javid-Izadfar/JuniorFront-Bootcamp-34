@@ -303,3 +303,50 @@ const countCategory = products.reduce((acc, p) => {
     }
     return max;
 });
+
+// 21. Calculate how many products are available and unavailable.
+// 22. Find the total stock of Electronics products.
+// 23. Find the average price of Fashion products.
+// 24. Create an object containing the total inventory value for each category.
+// 25. Find the most reviewed product.
+
+// poroductsAvalabeCount
+const poroductsAvalabeCount=product.fillter(p=>p.isAvailable).length;
+const poroductsUnavalabeCount = product.fillter(p => !p.isAvailable).length;
+
+
+//totalStockElectronics
+const totalStockElectronics = products
+    .filter(p => p.category === 'Electronics')
+    .reduce((t, p) => t + p.stock, 0);
+
+
+// averageProducts
+const productFashion = products.
+    filter(p => p.category === 'Fashion');
+const totalPrice = productFashion.reduce((t, p) => {
+    return t + p.price;
+}, 0)    
+const averagePriceFashion = totalPrice / productFashion.length;
+
+
+// priceStockProoducts
+const priceStockProducts = products.reduce((acc, p) => {
+    if (acc[p.category]) {
+        return [p.category] += p.price * p.stock;
+    }
+    else {
+        return [p.category] = p.price * p.stock;
+    }
+    return result;
+
+}, {});
+
+
+// Find productsMoreReviewed
+const productsMoreReviewed = products.reduce((acc, p) => {
+    if (p.reviews > acc.reviews) {
+        return p;
+    }
+    return max;
+});
