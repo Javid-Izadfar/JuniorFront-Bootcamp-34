@@ -254,5 +254,18 @@ const electronicsStock = products
 console.log(electronicsStock);
 
 //23. Find the average price of Fashion products.
+
+const fashionProducts = products.filter(
+  (product) => product.category === "Fashion",
+);
+
+const totalFashionPrice = fashionProducts.reduce((sum, product) => {
+  return sum + product.price;
+}, 0);
+
+const averageFashionPrice = totalFashionPrice / fashionProducts.length;
+
+console.log(averageFashionPrice);
+
 //24. Create an object containing the total inventory value for each category.
 //25. Find the most reviewed product.
