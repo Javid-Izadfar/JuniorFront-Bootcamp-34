@@ -160,3 +160,27 @@ const productInfo = products.reduce((acc, product) => {
 }, []);
 
 console.log(productInfo);
+
+// Part 2 – Find & Check
+
+// 6. Find the first product with a rating higher than 4.8.
+const ProductRate4 = products.find((product) => product.rating > 4.8);
+console.log(ProductRate4);
+
+// 7. Find the first unavailable product.
+const unavailableProduct = products.find((product) => !product.isAvailable);
+console.log(unavailableProduct);
+
+// 8. Check whether there is any product with zero stock.
+const zeroStock = products.some((product) => product.stock === 0);
+console.log(zeroStock);
+
+// 9. Check whether all products are priced higher than $10.
+const allProducts10 = products.every((product) => product.price > 10);
+console.log(allProducts10);
+
+// 10. Check whether every available product has at least one review.
+const availableOne = products
+  .filter((product) => product.isAvailable)
+  .every((product) => product.reviews >= 1);
+console.log(availableOne);
