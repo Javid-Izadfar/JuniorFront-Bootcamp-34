@@ -216,6 +216,13 @@ const totalAvailableValue = products
 console.log(totalAvailableValue);
 
 //17. Calculate the total number of reviews across all products.
+
+const totalReviews = products.reduce((sum, product) => {
+  return sum + product.reviews;
+}, 0);
+
+console.log(totalReviews);
+
 //18. Calculate the average product rating.
 //19. Count the number of products in each category.
 //20. Find the most expensive product.
