@@ -224,5 +224,14 @@ const totalReviews = products.reduce((sum, product) => {
 console.log(totalReviews);
 
 //18. Calculate the average product rating.
+
+const totalRating = products.reduce((sum, product) => {
+  return sum + product.rating;
+}, 0);
+
+const averageRating = totalRating / products.length;
+
+console.log(averageRating);
+
 //19. Count the number of products in each category.
 //20. Find the most expensive product.
