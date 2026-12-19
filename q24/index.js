@@ -154,11 +154,10 @@ const electronicsProducts = products.filter(
 console.log(electronicsProducts);
 
 // 5. Create an array containing product names and their prices.
-const productInfo = products.reduce((acc, product) => {
-  acc.push([product.name, product.price]);
-  return acc;
-}, []);
-
+const productInfo = products.map((product) => ({
+  name: product.name,
+  price: product.price,
+}));
 console.log(productInfo);
 
 // Part 2 – Find & Check
@@ -188,10 +187,10 @@ console.log(availableOne);
 // Part 3 - Transformations
 
 // 11. Create a new array with a 15% discount applied to every product.
-const Products15 = [];
-products.forEach((product) => {
-  Products15.push(product.name, product.price * 0.85);
-});
+const Products15 = products.map((product) => ({
+  ...product,
+  price: product.price * (1 - 0.15),
+}));
 console.log(Products15);
 
 // 12. Create a list of names of products that are currently available.
@@ -201,10 +200,10 @@ const availableProduct = products
 console.log(availableProduct);
 
 // 13. Create an array containing each product's name and total review count.
-const productReviews = products.map((product) => [
-  product.name,
-  product.reviews,
-]);
+const productReviews = products.map((product) => ({
+  name: product.name,
+  reviews: product.reviews,
+}));
 console.log(productReviews);
 
 // 14. Find all products tagged as Sports.
@@ -214,8 +213,12 @@ const sportsProducts = products.filter((product) =>
 console.log(sportsProducts);
 
 // 15. Create an array of unique product categories.
-const uniqueProduct = [];
-
+let uniqueProduct = [];
+products.forEach((product) => {
+  if (!uniqueProduct.includes(product.category)) {
+    uniqueProduct.push(product.category);
+  }
+});
 console.log(uniqueProduct);
 
 // Part 4
@@ -245,9 +248,10 @@ console.log(averageRating);
 
 // 19. Count the number of products in each category.
 const numberCategory = products.reduce((acc, product) => {
-  if (acc) {
-  }
-});
+  acc[product.category] =
+    1 + (acc[product.category] ? acc[product.category] : 0);
+  return acc;
+}, {});
 console.log(numberCategory);
 
 // 20. Find the most expensive product.
