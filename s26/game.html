@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-40 bg-gray-200 mx-auto px-4 py-6 text-center my-8">
+      <div id="timer">00:00</div>
+      <div>Score: <span id="score">0</span></div>
+    </div>
+    <div class="flex gap-2 items-center justify-center">
+      <button
+        onclick="onSelect('head')"
+        class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
+      >
+        Head
+      </button>
+      <button
+        onclick="onSelect('tail')"
+        class="bg-green-600 text-white cursor-pointer block px-3 py-2 rounded-lg"
+      >
+        Tail
+      </button>
+    </div>
+    <div class="text-center text-xs py-4" id="computer"></div>
+    <script>
+      // Utilities
+      const toClock = (num) => {
+        return `${num < 10 ? "0" : ""}${num}`;
+      };
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      };
+      const getCoinFlip = () => {
+        return getRandom(0, 1) ? "tail" : "head";
+      };
+
+      // SideEffects
+      const updateTime = (rawSeconds) => {
+        const seconds = rawSeconds % 60;
+        const minutes = Math.floor(rawSeconds / 60);
+        document.getElementById("timer").innerText =
+          `${toClock(minutes)}:${toClock(seconds)}`;
+      };
+      const updateScore = () => {
+        document.getElementById("score").innerText = score;
+      };
+      const updateComputerChoice = (choice) => {
+        document.getElementById("computer").innerText =
+          `Computer Chose: ${choice}`;
+      };
+      const updateComputerColor = (color) => {
+        const colorClasses = {
+          green: "text-green-500",
+          red: "text-red-500",
+        };
+        document.getElementById("computer").className = [
+          ...[...document.getElementById("computer").classList].filter(
+            (item) => !item.includes("-500"),
+          ),
+          colorClasses[color],
+        ].join(" ");
+      };
+
+      // Core
+      let score = 0;
+      let timer = undefined;
+      const startTimer = () => {
+        let seconds = 0;
+        timer = setInterval(() => {
+          seconds++;
+          updateTime(seconds);
+        }, 1000);
+      };
+      const stopTimer = () => {
+        if (timer) {
+          clearInterval(timer);
+        }
+      };
+      const onSelect = (userChoice) => {
+        const computerChoice = getCoinFlip();
+        updateComputerChoice(computerChoice);
+        if (computerChoice === userChoice) {
+          score++;
+          updateComputerColor("green");
+          updateScore();
+        } else {
+          updateComputerColor("red");
+        }
+        if (score === 5) {
+          alert("you won!");
+          stopTimer();
+        }
+      };
+
+      // Runtime
+      startTimer();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="wrapper">content</div>
+    <button onclick="myFunc()">Click Me</button>
+    <script>
+      console.log("hi");
+      //   alert("hi from alert");
+      //   console.log(document);
+      //   console.log(document.getElementById("wrapper").innerHTML);
+      //
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      };
+      const getDice = () => {
+        const dice = getRandom(1, 6);
+        return dice;
+      };
+      const getCoinFace = () => {
+        return getRandom(0, 1) ? "Head" : "Tail";
+      };
+      const updateBoard = (text) => {
+        document.getElementById("wrapper").innerText = text;
+      };
+
+      //   const myFunc = () => {
+      // const rand = getDice();
+      // setTimeout(() => {
+      //   updateBoard(`updated to: ${rand}`);
+      // }, 1000);
+      //   };
+
+      //   const myFunc = () => {
+      //     updateBoard("flipping ....");
+      //     setTimeout(() => {
+      //       const result = getCoinFace();
+      //       updateBoard(`coin: ${result}`);
+      //     }, 1000);
+      //   };
+      const myFunc = () => {
+        let count = 5;
+        updateBoard(count);
+        const myInterval = setInterval(() => {
+          if (count > 1) {
+            count--;
+            updateBoard(count);
+          } else {
+            console.log("here");
+            updateBoard("finished");
+            clearInterval(myInterval);
+          }
+        }, 1000);
+      };
+    </script>
+  </body>
+</html>
