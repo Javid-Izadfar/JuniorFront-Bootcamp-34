@@ -11,9 +11,7 @@
       <div id="timer">00:00</div>
       <div>Score: <span id="score">0</span></div>
     </div>
-    <div
-      class="flex flex-wrap gap-2 items-center justify-center max-w-sm mx-auto"
-    >
+    <div class="flex flex-wrap gap-2 items-center justify-center max-w-sm mx-auto">
       <button
         onclick="onSelect(1)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
@@ -62,6 +60,33 @@
       };
       const getGolPosition = () => {
         return getRandom(1, 6);
+      };
+
+      // SideEffects
+      const updateTime = (rawSeconds) => {
+        const seconds = rawSeconds % 60;
+        const minutes = Math.floor(rawSeconds / 60);
+        document.getElementById("timer").innerText =
+          `${toClock(minutes)}:${toClock(seconds)}`;
+      };
+      const updateScore = () => {
+        document.getElementById("score").innerText = score;
+      };
+      const updateComputerChoice = (choice) => {
+        document.getElementById("computer").innerText =
+          `Computer Chose: ${choice}`;
+      };
+      const updateComputerColor = (color) => {
+        const colorClasses = {
+          green: "text-green-500",
+          red: "text-red-500",
+        };
+        document.getElementById("computer").className = [
+          ...[...document.getElementById("computer").classList].filter(
+            (item) => !item.includes("-500"),
+          ),
+          colorClasses[color],
+        ].join(" ");
       };
     </script>
   </body>
