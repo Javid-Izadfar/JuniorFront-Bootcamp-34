@@ -88,6 +88,40 @@
           colorClasses[color],
         ].join(" ");
       };
+
+      // Core
+      let score = 0;
+      let timer = undefined;
+      const startTimer = () => {
+        let seconds = 0;
+        timer = setInterval(() => {
+          seconds++;
+          updateTime(seconds);
+        }, 1000);
+      };
+      const stopTimer = () => {
+        if (timer) {
+          clearInterval(timer);
+        }
+      };
+      const onSelect = (userChoice) => {
+        const computerChoice = getGolPosition();
+        updateComputerChoice(computerChoice);
+        if (computerChoice === userChoice) {
+          score++;
+          updateComputerColor("green");
+          updateScore();
+        } else {
+          updateComputerColor("red");
+        }
+        if (score === 5) {
+          alert("you won!");
+          stopTimer();
+        }
+      };
+
+      // Runtime
+      startTimer();
     </script>
   </body>
 </html>
