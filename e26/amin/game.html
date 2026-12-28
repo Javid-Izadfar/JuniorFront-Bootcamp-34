@@ -13,36 +13,42 @@
     </div>
     <div class="flex flex-wrap gap-2 items-center justify-center max-w-sm mx-auto">
       <button
+        id="choice-1"
         onclick="onSelect(1)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
         1
       </button>
       <button
+        id="choice-2"
         onclick="onSelect(2)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
         2
       </button>
       <button
+        id="choice-3"
         onclick="onSelect(3)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
         3
       </button>
       <button
+        id="choice-4"
         onclick="onSelect(4)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
         4
       </button>
       <button
+        id="choice-5"
         onclick="onSelect(5)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
         5
       </button>
       <button
+        id="choice-6"
         onclick="onSelect(6)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
       >
@@ -88,10 +94,30 @@
           colorClasses[color],
         ].join(" ");
       };
+      const highlightChoice = (choice, color) => {
+        const button = document.getElementById(`choice-${choice}`);
+        const colorClasses = {
+          green: "bg-green-500",
+          red: "bg-red-500",
+        };
+        button.className = [
+          ...[...button.classList].filter((item) => !item.startsWith("bg-")),
+          colorClasses[color],
+        ].join(" ");
+
+        setTimeout(() => {
+          button.className = [
+            ...[...button.classList].filter((item) => !item.startsWith("bg-")),
+            "bg-yellow-500",
+          ].join(" ");
+          isLocked = false;
+        }, 1000);
+      };
 
       // Core
       let score = 0;
       let timer = undefined;
+      let isLocked = false;
       const startTimer = () => {
         let seconds = 0;
         timer = setInterval(() => {
@@ -105,18 +131,27 @@
         }
       };
       const onSelect = (userChoice) => {
+        if (isLocked) {
+          return;
+        }
+        isLocked = true;
+
         const computerChoice = getGolPosition();
         updateComputerChoice(computerChoice);
         if (computerChoice === userChoice) {
           score++;
           updateComputerColor("green");
           updateScore();
+          highlightChoice(computerChoice, "green");
         } else {
           updateComputerColor("red");
+          highlightChoice(computerChoice, "red");
         }
         if (score === 5) {
-          alert("you won!");
-          stopTimer();
+          setTimeout(() => {
+            alert("you won!");
+            stopTimer();
+          }, 1000);
         }
       };
 
