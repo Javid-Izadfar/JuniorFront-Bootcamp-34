@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>گل یا پوچ</title>
+  </head>
+  <body class="bg-slate-900 text-center font-[Vazirmatn] max-w-md m-auto">
+    <h1 class="text-blue-300 font-bold text-3xl tracking-wide mt-10 mb-2">
+      گل یا پوچ
+    </h1>
+    <p class="text-blue-300/40 font-bold text-xl">گل کجاست؟ پیداش کن!</p>
+    <div class="bg-slate-800 mt-6 py-2 font-semibold tabular-nums rounded-xl">
+      <span class="block text-slate-400 text-xl mb-2">زمان</span>
+      <span id="timer" class="block text-3xl text-slate-100">00:00</span>
+    </div>
+    <h2 class="mt-6 text-slate-100 text-2xl">یکی از گزینه‌ها رو انتخاب کن.</h2>
+    <ol class="mt-10 flex gap-3 justify-center flex-wrap">
+      <li>
+        <button
+          id="btn1"
+          onclick="selected(1)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          1
+        </button>
+      </li>
+      <li>
+        <button
+          id="btn2"
+          onclick="selected(2)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          2
+        </button>
+      </li>
+      <li>
+        <button
+          id="btn3"
+          onclick="selected(3)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          3
+        </button>
+      </li>
+      <li>
+        <button
+          id="btn4"
+          onclick="selected(4)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          4
+        </button>
+      </li>
+      <li>
+        <button
+          id="btn5"
+          onclick="selected(5)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          5
+        </button>
+      </li>
+      <li>
+        <button
+          id="btn6"
+          onclick="selected(6)"
+          class="bg-blue-200/70 p-16 text-slate-800 cursor-pointer hover:bg-blue-200 rounded-2xl focus:bg-slate-800 focus:text-slate-200"
+        >
+          6
+        </button>
+      </li>
+    </ol>
+    <div class="bg-slate-800 mt-6 py-2 font-semibold tabular-nums rounded-xl">
+      <p class="block text-slate-400 text-lg mb-2">امتیاز شما</p>
+      <span id="scoreNum" class="block text-2xl text-slate-100">0</span>
+      <p class="block text-slate-400 text-lg mb-2">امتیاز کامپیوتر</p>
+      <span id="scoreNumCm" class="block text-2xl text-slate-100">0</span>
+    </div>
+    <script>
+      alert("آماده‌ی شروع بازی هستی؟");
+
+      // Utilities
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      };
+      const toClock = (num) => {
+        return `${num < 10 ? "0" : ""}${num}`;
+      };
+
+      // SideEffects
+      const clock = document.getElementById("timer");
+      const updateTimer = (second) => {
+        const m = Math.floor(second / 60);
+        const s = second % 60;
+        clock.innerText = `${toClock(m)}:${toClock(s)}`;
+      };
+      const updateUserScore = () => {
+        document.getElementById("scoreNum").innerText = userScore;
+      };
+      const updateComputerScore = () => {
+        document.getElementById("scoreNumCm").innerText = computerScore;
+      };
+      const resetBtns = (num) => {
+        document.getElementById(`btn${num}`).style.backgroundColor = "";
+      };
+      const paintBtns = (num) => {
+        const btn = document.getElementById(`btn${num}`);
+        btn.style.backgroundColor = "green";
+      };
+
+      // Core
+      let timer = undefined;
+      let seconds = 0;
+      timer = setInterval(() => {
+        seconds++;
+        updateTimer(seconds);
+      }, 1000);
+      const stopTimer = () => {
+        clearInterval(timer);
+        clearInterval(computerTimer);
+      };
+      let userScore = 0;
+      let computerScore = 0;
+      const selected = (userChoice) => {
+        if (userScore === 7 || computerScore === 7) {
+          alert("بازی تموم شده. اگر می‌خوای دوباره بازی کنی، صفحه رو رفرش کن.");
+          return;
+        }
+        const flower = getRandom(1, 6);
+        if (flower === userChoice) {
+          userScore++;
+          updateUserScore();
+        }
+        if (userScore === 7) {
+          stopTimer();
+          alert("شما برنده شدید!");
+        }
+        [1, 2, 3, 4, 5, 6].forEach((n) => {
+          resetBtns(n);
+        });
+        paintBtns(flower);
+      };
+      const computerTurn = () => {
+        const flower = getRandom(1, 6);
+        let computerChoice = getRandom(1, 6);
+        if (flower === computerChoice) {
+          computerScore++;
+          updateComputerScore();
+        }
+        if (computerScore === 7) {
+          stopTimer();
+          alert("شما باختید!");
+        }
+      };
+      const computerTimer = setInterval(computerTurn, 1000);
+    </script>
+  </body>
+</html>
