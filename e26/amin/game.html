@@ -11,7 +11,9 @@
       <div id="timer">00:00</div>
       <div>Score: <span id="score">0</span></div>
     </div>
-    <div class="flex flex-wrap gap-2 items-center justify-center max-w-sm mx-auto">
+    <div
+      class="flex flex-wrap gap-2 items-center justify-center max-w-sm mx-auto"
+    >
       <button
         onclick="onSelect(1)"
         class="bg-yellow-500 text-black cursor-pointer block px-3 py-2 rounded-lg"
@@ -50,6 +52,17 @@
       </button>
     </div>
     <div class="text-center text-xs py-4" id="computer"></div>
-    <script></script>
+    <script>
+      // Utilities
+      const toClock = (num) => {
+        return `${num < 10 ? "0" : ""}${num}`;
+      };
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      };
+      const getGolPosition = () => {
+        return getRandom(1, 6);
+      };
+    </script>
   </body>
 </html>
