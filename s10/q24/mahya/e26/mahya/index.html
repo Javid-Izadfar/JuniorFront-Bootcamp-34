@@ -59,7 +59,71 @@
         return Math.floor(Math.random() * (max - min + 1)) + min;
       };
 
-    
+    // SideEffects
+      const updateTime = (rawSeconds) => {
+        const seconds = rawSeconds % 60;
+        const minutes = Math.floor(rawSeconds / 60);
+
+        document.getElementById("timer").innerText =
+          `${toClock(minutes)}:${toClock(seconds)}`;
+      };
+
+      const updateScore = () => {
+        document.getElementById("score").innerText = score;
+      };
+
+      const updateChance = () => {
+        document.getElementById("chance").innerText = chance;
+      };
+
+      const updateComputerColor = (color) => {
+        const colorClasses = {
+          green: "text-green-500",
+          red: "text-red-500",
+          purple: "text-purple-700",
+        };
+
+        const computer = document.getElementById("computer");
+
+        computer.className = [
+          ...[...computer.classList].filter(
+            (item) => !item.includes("text-") || item === "text-center",
+          ),
+          colorClasses[color],
+        ].join(" ");
+      };
+
+      const updateComputer = (text, color) => {
+        document.getElementById("computer").innerText = text;
+        updateComputerColor(color);
+      };
+
+      const setHand = (number, state) => {
+        const button = document.getElementById(`hand${number}`);
+        const baseClass = "rounded-2xl p-4 text-2xl font-bold ";
+
+        if (state === "green") {
+          button.className = baseClass + "bg-green-400 text-white";
+          button.innerText = `🌸 ${number}`;
+        } else if (state === "red") {
+          button.className = baseClass + "bg-red-400 text-white";
+          button.innerText = `✊ ${number}`;
+        } else {
+          button.className =
+            baseClass +
+            "bg-purple-200 text-purple-900 hover:bg-purple-300 cursor-pointer";
+          button.innerText = `✊ ${number}`;
+        }
+      };
+
+      const resetHands = () => {
+        setHand(1, "normal");
+        setHand(2, "normal");
+        setHand(3, "normal");
+        setHand(4, "normal");
+        setHand(5, "normal");
+        setHand(6, "normal");
+      };
     </script>
   </body>
 </html>
