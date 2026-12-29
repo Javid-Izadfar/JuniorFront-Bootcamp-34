@@ -59,7 +59,7 @@
         return Math.floor(Math.random() * (max - min + 1)) + min;
       };
 
-    // SideEffects
+      // SideEffects
       const updateTime = (rawSeconds) => {
         const seconds = rawSeconds % 60;
         const minutes = Math.floor(rawSeconds / 60);
@@ -124,6 +124,80 @@
         setHand(5, "normal");
         setHand(6, "normal");
       };
+
+      // Core
+      let score = 0;
+      let chance = 3;
+      let seconds = 0;
+      let timer = undefined;
+      let nextRound = undefined;
+      let flower = undefined;
+      let canSelect = true;
+
+      const startTimer = () => {
+        clearInterval(timer);
+
+        timer = setInterval(() => {
+          seconds++;
+          updateTime(seconds);
+        }, 1000);
+      };
+
+      const stopTimer = () => {
+        clearInterval(timer);
+      };
+
+      const onSelect = (userChoice) => {
+        if (!canSelect) return;
+
+        canSelect = false;
+
+        if (userChoice === flower) {
+          score++;
+          setHand(userChoice, "green");
+          updateComputer("Correct! You found the flower!", "green");
+        } else {
+          setHand(userChoice, "red");
+          setHand(flower, "green");
+          updateComputer(`Wrong! Flower was in hand ${flower}.`, "red");
+        }
+
+        chance--;
+        updateScore();
+        updateChance();
+
+        if (chance === 0) {
+          stopTimer();
+          updateComputer(`Game over! Your score: ${score} / 3`, "purple");
+        } else {
+          nextRound = setTimeout(() => {
+            resetHands();
+            flower = getRandom(1, 6);
+            canSelect = true;
+            updateComputer("Which hand has the flower?", "purple");
+          }, 1200);
+        }
+      };
+
+      const startGame = () => {
+        clearTimeout(nextRound);
+
+        score = 0;
+        chance = 3;
+        seconds = 0;
+        flower = getRandom(1, 6);
+        canSelect = true;
+
+        resetHands();
+        updateScore();
+        updateChance();
+        updateTime(seconds);
+        updateComputer("Which hand has the flower?", "purple");
+        startTimer();
+      };
+
+      // Runtime
+      startGame();
     </script>
   </body>
 </html>
