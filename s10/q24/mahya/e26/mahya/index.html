@@ -49,6 +49,17 @@
       </button>
     </main>
 
+    <script>
+      // Utilities
+      const toClock = (num) => {
+        return `${num < 10 ? "0" : ""}${num}`;
+      };
+
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      };
+
     
+    </script>
   </body>
 </html>
