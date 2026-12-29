@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower or Empty</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="min-h-screen bg-purple-100 text-gray-800">
+    <main
+      class="mx-auto my-8 w-11/12 max-w-lg rounded-3xl bg-white p-6 text-center shadow-xl"
+    >
+      <h1 class="text-4xl font-bold text-purple-700">🌸 Flower or Empty</h1>
+      <p class="mt-2 text-gray-500">Find the flower. You have 3 guesses!</p>
+      <div class="my-6 grid grid-cols-3 gap-2 rounded-2xl bg-purple-50 p-4">
+        <div>
+          <div class="text-sm text-gray-500">Time</div>
+          <div id="timer" class="text-xl font-bold text-purple-700">00:00</div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Score</div>
+          <div id="score" class="text-xl font-bold text-purple-700">0</div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Guesses left</div>
+          <div id="chance" class="text-xl font-bold text-purple-700">3</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <button id="hand1" onclick="onSelect(1)">✊ 1</button>
+        <button id="hand2" onclick="onSelect(2)">✊ 2</button>
+        <button id="hand3" onclick="onSelect(3)">✊ 3</button>
+        <button id="hand4" onclick="onSelect(4)">✊ 4</button>
+        <button id="hand5" onclick="onSelect(5)">✊ 5</button>
+        <button id="hand6" onclick="onSelect(6)">✊ 6</button>
+      </div>
+      <div
+        id="computer"
+        class="mt-4 min-h-8 text-center font-bold text-purple-700"
+        aria-live="polite"
+      ></div>
+
+      <button
+        onclick="startGame()"
+        class="mt-4 cursor-pointer rounded-xl bg-purple-700 px-6 py-3 font-bold text-white hover:bg-purple-800"
+      >
+        Restart
+      </button>
+    </main>
+
+    
+  </body>
+</html>

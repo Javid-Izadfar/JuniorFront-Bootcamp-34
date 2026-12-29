@@ -164,14 +164,12 @@ const firstProduct = products.find((product) => product.rating > 4.8);
 console.log(firstProduct);
 
 //2.7
-const unavailableProduct = products.find(
-  (product) => product.isAvailable === false,
-);
+const unavailableProduct = products.find((product) => !product.isAvailable);
 
 console.log(unavailableProduct);
 
 //2.8
-const zeroStock = products.some((product) => product.stock === 0);
+const zeroStock = products.some((product) => !product.stock);
 
 console.log(zeroStock);
 
@@ -195,7 +193,7 @@ const discountedProducts = products.map((product) => {
     newProduct[key] = product[key];
   });
 
-  newProduct.price = product.price * 0.85;
+  newProduct.price = product.price * (1 - 0.15);
 
   return newProduct;
 });
@@ -210,24 +208,24 @@ const availableProducts = products
 console.log(availableProducts);
 
 //3.13
-const productNameAndTotalReview = products.map((product) => [
-  product.name,
-  product.reviews,
-]);
+const productNameAndTotalReview = products.map((product) => ({
+  name: product.name,
+  reviews: product.reviews,
+}));
 
 console.log(productNameAndTotalReview);
 
 //3.14
 const sportsProducts = products.filter((product) =>
-  product.tags.some((tag) => tag === "Sports"),
+  product.tags.includes("Sports"),
 );
 
 console.log(sportsProducts);
 
 //3.15
-const categories = products.reduce((result, product) => {
-  result[product.category] = product.category;
-  return result;
+const categories = products.reduce((acc, product) => {
+  acc[product.category] = product.category;
+  return acc;
 }, {});
 
 const uniqueCategories = Object.keys(categories);
@@ -236,7 +234,7 @@ console.log(uniqueCategories);
 
 //4.16
 const totalValue = products
-  .filter((product) => product.isAvailable === true)
+  .filter((product) => product.isAvailable)
   .reduce(
     (totalValue, product) => totalValue + product.price * product.stock,
     0,
@@ -245,9 +243,10 @@ const totalValue = products
 console.log(totalValue);
 
 //4.17
-const totalReviews = products.reduce((acc, product) => {
-  return acc + product.reviews;
-}, 0);
+const totalReviews = products.reduce(
+  (acc, product) => acc + product.reviews,
+  0,
+);
 
 console.log(totalReviews);
 
@@ -278,26 +277,26 @@ const mostExpensiveProduct = products.reduce((max, product) => {
     return max;
   }
   return product;
-});
+}, {});
 
 console.log(mostExpensiveProduct);
 
 //5.21
 const availablesCount = products.filter(
-  (product) => product.isAvailable === true,
+  (product) => product.isAvailable,
 ).length;
 
 const unavailablesCount = products.filter(
-  (product) => product.isAvailable === false,
+  (product) => !product.isAvailable,
 ).length;
 
 console.log(availablesCount);
 console.log(unavailablesCount);
 
 //5.22
-const totalStock = products
-  .filter((product) => product.category === "Electronics")
-  .reduce((acc, product) => acc + product.stock, 0);
+const totalStock = products.filter(
+  (product) => product.category === "Electronics",
+).length;
 
 console.log(totalStock);
 
