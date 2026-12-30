@@ -1,32 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Digimon List</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="p-6">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Digimon List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="p-6">
+    <h1 class="text-2xl font-bold mb-4">Digimon List</h1>
+    <p id="status">Loading...</p>
+    <ul id="digimon-list" class="space-y-4"></ul>
 
-  <h1 class="text-2xl font-bold mb-4">Digimon List</h1>
-  <p id="status">Loading...</p>
-  <ul id="digimon-list" class="space-y-4"></ul>
+    <script>
+      const listEl = document.getElementById("digimon-list");
+      const statusEl = document.getElementById("status");
 
-  <script>
-    const listEl = document.getElementById("digimon-list");
-    const statusEl = document.getElementById("status");
+      async function getDigimons() {
+        try {
+          const res = await fetch("https://digi-api.com/api/v1/digimon");
+          const data = await res.json();
+          const digimons = data.content || [];
 
-    async function getDigimons() {
-      try {
-        const res = await fetch("https://digi-api.com/api/v1/digimon");
-        const data = await res.json();
-        console.log(data.content);
-        statusEl.textContent = "";
-      } catch (err) {
-        statusEl.textContent = "Failed to load data.";
+          const html = digimons
+            .map(
+              (item, index) => `
+              <li class="border p-4">
+                <p class="font-medium">${index + 1}. ${item.name}</p>
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+
+                  class="w-48 h-48 object-contain mt-3"
+                />
+              </li>
+            `,
+            )
+            .join("");
+
+          listEl.innerHTML = html;
+          statusEl.textContent = "";
+        } catch (err) {
+          statusEl.textContent = "Failed to load data.";
+        }
       }
-    }
 
-    getDigimons();
-  </script>
-</body>
+      getDigimons();
+    </script>
+  </body>
 </html>
