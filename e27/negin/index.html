@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Digimon</title>
+  </head>
+  <body class="w-100 m-auto text-center">
+    <div
+      id="digimon-cart"
+      class="flex flex-col items-center gap-2 border-2 border-gray-200 m-5"
+    >
+      <h1 id="digimon-name" class="text-3xl font-bold">
+        Click to get your Digimon!
+      </h1>
+      <img id="digimon-img" alt="" class="w-50 h-50 object-cover" />
+    </div>
+    <button onclick="getData()" class="bg-rose-200 p-5 rounded-xl">
+      Click Me!
+    </button>
+    <script>
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      };
+      const getData = async () => {
+        try {
+          document.getElementById("digimon-name").innerText = "Searching...";
+          const response = await fetch("https://digi-api.com/api/v1/digimon");
+          const result = await response.json();
+          const lastIndex = result.content.length - 1;
+          const getIndex = getRandom(0, resultLength);
+          const digimon = result.content[getIndex];
+          document.getElementById("digimon-name").innerText = digimon.name;
+          document.getElementById("digimon-img").src = digimon.image;
+        } catch (err) {
+          document.getElementById("digimon-name").innerText = `Error!`;
+          console.log(err);
+        }
+      };
+    </script>
+  </body>
+</html>
