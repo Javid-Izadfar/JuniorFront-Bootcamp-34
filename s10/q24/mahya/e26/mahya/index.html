@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower or Empty</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="min-h-screen bg-purple-100 text-gray-800">
+    <main
+      class="mx-auto my-8 w-full max-w-lg rounded-3xl bg-white p-6 text-center shadow-xl"
+    >
+      <h1 class="text-4xl font-bold text-purple-700">🌸 Flower or Empty</h1>
+      <p class="mt-2 text-gray-500">Find the flower. You have 3 guesses!</p>
+      <div class="my-6 grid grid-cols-3 gap-2 rounded-2xl bg-purple-50 p-4">
+        <div>
+          <div class="text-sm text-gray-500">Time</div>
+          <div id="timer" class="text-xl font-bold text-purple-700">00:00</div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Score</div>
+          <div id="score" class="text-xl font-bold text-purple-700">0</div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500">Guesses left</div>
+          <div id="chance" class="text-xl font-bold text-purple-700">3</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <button id="hand1" onclick="onSelect(1)">✊ 1</button>
+        <button id="hand2" onclick="onSelect(2)">✊ 2</button>
+        <button id="hand3" onclick="onSelect(3)">✊ 3</button>
+        <button id="hand4" onclick="onSelect(4)">✊ 4</button>
+        <button id="hand5" onclick="onSelect(5)">✊ 5</button>
+        <button id="hand6" onclick="onSelect(6)">✊ 6</button>
+      </div>
+      <div
+        id="computer"
+        class="mt-4 min-h-8 text-center font-bold text-purple-700"
+        aria-live="polite"
+      ></div>
+
+      <button
+        onclick="startGame()"
+        class="mt-4 cursor-pointer rounded-xl bg-purple-700 px-6 py-3 font-bold text-white hover:bg-purple-800"
+      >
+        Restart
+      </button>
+    </main>
+
+    <script>
+      // Utilities
+      const toClock = (num) => {
+        return `${num < 10 ? "0" : ""}${num}`;
+      };
+
+      const getRandom = (min, max) => {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      };
+
+      // SideEffects
+      const updateTime = (rawSeconds) => {
+        const seconds = rawSeconds % 60;
+        const minutes = Math.floor(rawSeconds / 60);
+
+        document.getElementById("timer").innerText =
+          `${toClock(minutes)}:${toClock(seconds)}`;
+      };
+
+      const updateScore = () => {
+        document.getElementById("score").innerText = score;
+      };
+
+      const updateChance = () => {
+        document.getElementById("chance").innerText = chance;
+      };
+
+      const updateComputerColor = (color) => {
+        const colorClasses = {
+          green: "text-green-500",
+          red: "text-red-500",
+          purple: "text-purple-700",
+        };
+
+        const computer = document.getElementById("computer");
+
+        computer.className = [
+          ...[...computer.classList].filter(
+            (item) => !item.includes("text-") || item === "text-center",
+          ),
+          colorClasses[color],
+        ].join(" ");
+      };
+
+      const updateComputer = (text, color) => {
+        document.getElementById("computer").innerText = text;
+        updateComputerColor(color);
+      };
+
+      const setHand = (number, state) => {
+        const button = document.getElementById(`hand${number}`);
+        const baseClass = "rounded-2xl p-4 text-2xl font-bold ";
+
+        if (state === "green") {
+          button.className = baseClass + "bg-green-400 text-white";
+          button.innerText = `🌸 ${number}`;
+        } else if (state === "red") {
+          button.className = baseClass + "bg-red-400 text-white";
+          button.innerText = `✊ ${number}`;
+        } else {
+          button.className =
+            baseClass +
+            "bg-purple-200 text-purple-900 hover:bg-purple-300 cursor-pointer";
+          button.innerText = `✊ ${number}`;
+        }
+      };
+
+      const resetHands = () => {
+        setHand(1, "normal");
+        setHand(2, "normal");
+        setHand(3, "normal");
+        setHand(4, "normal");
+        setHand(5, "normal");
+        setHand(6, "normal");
+      };
+
+      // Core
+      let score = 0;
+      let chance = 3;
+      let seconds = 0;
+      let timer = undefined;
+      let nextRound = undefined;
+      let flower = undefined;
+      let canSelect = true;
+
+      const startTimer = () => {
+        clearInterval(timer);
+
+        timer = setInterval(() => {
+          seconds++;
+          updateTime(seconds);
+        }, 1000);
+      };
+
+      const stopTimer = () => {
+        clearInterval(timer);
+      };
+
+      const onSelect = (userChoice) => {
+        if (!canSelect) return;
+
+        canSelect = false;
+
+        if (userChoice === flower) {
+          score++;
+          setHand(userChoice, "green");
+          updateComputer("Correct! You found the flower!", "green");
+        } else {
+          setHand(userChoice, "red");
+          setHand(flower, "green");
+          updateComputer(`Wrong! Flower was in hand ${flower}.`, "red");
+        }
+
+        chance--;
+        updateScore();
+        updateChance();
+
+        if (chance === 0) {
+          stopTimer();
+          updateComputer(`Game over! Your score: ${score} / 3`, "purple");
+        } else {
+          nextRound = setTimeout(() => {
+            resetHands();
+            flower = getRandom(1, 6);
+            canSelect = true;
+            updateComputer("Which hand has the flower?", "purple");
+          }, 1200);
+        }
+      };
+
+      const startGame = () => {
+        clearTimeout(nextRound);
+
+        score = 0;
+        chance = 3;
+        seconds = 0;
+        flower = getRandom(1, 6);
+        canSelect = true;
+
+        resetHands();
+        updateScore();
+        updateChance();
+        updateTime(seconds);
+        updateComputer("Which hand has the flower?", "purple");
+        startTimer();
+      };
+
+      // Runtime
+      startGame();
+    </script>
+  </body>
+</html>
